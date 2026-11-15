@@ -42,6 +42,7 @@ class RedisManager:
             db=self.db,
             decode_responses=self.decode_responses,
         )
+        await self.redis.ping()
         logger.info("Redis подключен")
 
     async def ping(self) -> bool:
@@ -75,6 +76,9 @@ class RedisManager:
         :param expire: Время жизни ключа в секундах. Если None — бессрочно.
         :type expire: int | None
         """
+        if self.redis is None:
+            raise RuntimeError("Redis не инициализирован. Вызовите connect().")
+
         if expire:
             await self.redis.set(key, value, ex=expire)
         else:
@@ -90,6 +94,9 @@ class RedisManager:
         :return: Значение или None, если ключ не найден.
         :rtype: str | None
         """
+        if self.redis is None:
+            raise RuntimeError("Redis не инициализирован. Вызовите connect().")
+
         return await self.redis.get(key)
 
     async def delete(self, key: str) -> None:
@@ -99,10 +106,19 @@ class RedisManager:
         :param key: Ключ для удаления.
         :type key: str
         """
+        if self.redis is None:
+            raise RuntimeError("Redis не инициализирован. Вызовите connect().")
+
         await self.redis.delete(key)
 
     async def close(self) -> None:
         """
         Закрывает соединение с Redis.
         """
-        await self.redis.close()
+        if self.redis is not None:
+            logger.info("Закрываем соединение с Redis")
+            await self.redis.aclose()
+            self.redis = None
+            logger.info("Соединение с Redis закрыто")
+        else:
+            logger.warning("Попытка закрыть неинициализированное соединение.")
