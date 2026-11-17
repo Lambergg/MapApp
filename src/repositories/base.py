@@ -152,13 +152,13 @@ class BaseRepository:
         await self.session.execute(add_data_stmt)
 
     async def edit(
-        self, data: BaseModel, exclude_unset: bool = False, **filter_by
+        self, data: BaseModel | dict, exclude_unset: bool = False, **filter_by
     ) -> None:
         """
         Обновляет объект по фильтру.
 
         :param data: Pydantic-схема с новыми данными.
-        :type data: BaseModel
+        :type data: BaseModel | dict
         :param exclude_unset: Игнорировать поля, которые не были установлены.
         :type exclude_unset: Bool
         :param filter_by: Условия для поиска обновляемого объекта.
