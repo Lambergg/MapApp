@@ -11,7 +11,7 @@ router = APIRouter(prefix="/health", tags=["Health"])
     "/set",
     status_code=status.HTTP_201_CREATED,
     summary="Установка значений",
-    description="<h1>Проверка установки данных, устанавливает ключи A и B</h1>",
+    description="Проверка установки данных, устанавливает ключи A и B",
 )
 async def redis_set(
     _: None = Depends(rate_limiter_factory("/health/set", 1, 5)),

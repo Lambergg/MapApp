@@ -16,7 +16,7 @@ router = APIRouter(prefix="/auth", tags=["Авторизация и аутент
 @router.post(
     "/register",
     summary="Регистрация нового пользователя",
-    description="<h1>Для регистрации нового пользователя нужно передать имя, фамилию и возраст + email и пароль</h1>",
+    description="Для регистрации нового пользователя нужно передать имя, фамилию и возраст + email и пароль",
     status_code=status.HTTP_201_CREATED,
 )
 async def register_user(
@@ -52,7 +52,7 @@ async def register_user(
 @router.post(
     "/login",
     summary="Авторизация пользователя",
-    description="<h1>Для авторизации пользователя нужно передать email и пароль</h1>",
+    description="Для авторизации пользователя нужно передать email и пароль",
 )
 async def login_user(
     response: Response,
@@ -85,7 +85,7 @@ async def login_user(
 @router.get(
     "/me",
     summary="Получение информации о пользователе",
-    description="<h1>Для получения информации о пользователе он должен быть аутентифицирован</h1>",
+    description="Для получения информации о пользователе он должен быть аутентифицирован",
 )
 async def get_me(
     user_id: Annotated[int, Depends(get_current_user_id)],
@@ -107,7 +107,7 @@ async def get_me(
 @router.post(
     "/logout",
     summary="Выход пользователя",
-    description="<h1>Выход пользователя и удаление токена из cookie и Redis</h1>",
+    description="Выход пользователя и удаление токена из cookie и Redis",
     status_code=status.HTTP_200_OK,
 )
 async def logout_user(
@@ -138,7 +138,7 @@ async def logout_user(
 @router.put(
     "/edit_profile/{user_id}",
     summary="Обновление профиля пользователя",
-    description="<h1>Обновляем профиль пользователя. Нужно передать ID и новые данные.</h1>",
+    description="Обновляем профиль пользователя. Нужно передать ID и новые данные.",
     status_code=status.HTTP_200_OK,
 )
 async def edit_user_profile(
@@ -187,7 +187,7 @@ async def edit_user_profile(
 @router.post(
     "/refresh",
     summary="Обноввление пары access/refresh токенов",
-    description="<h1>Обновляет аксесс ключ на основе рефреша. При этом обновляется кука с аксесс токеном.</h1>",
+    description="Обновляет аксесс ключ на основе рефреша. При этом обновляется кука с аксесс токеном.",
 )
 async def refresh(
     request: Request,

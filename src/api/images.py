@@ -12,7 +12,7 @@ router = APIRouter(prefix="/images", tags=["Аватары пользовате�
 @router.post(
     "/upload",
     summary="Загрузка изображения",
-    description="<h1>Загрузите ваше изображение</h1>",
+    description="Загрузите ваше изображение",
     response_model=ImageAnswerDTO,
 )
 def upload_image(

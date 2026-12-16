@@ -18,7 +18,7 @@ router = APIRouter(prefix="/admin", tags=["Администрирование"])
 @router.get(
     "/users",
     summary="Получение всех пользователей",
-    description="<h1>Получение списка всех пользователей. Требуются права администратора</h1>",
+    description="Получение списка всех пользователей. Требуются права администратора",
 )
 @cache(expire=10)
 async def get_users(
@@ -41,7 +41,7 @@ async def get_users(
 @router.get(
     "/users/{user_id}",
     summary="Получение конкретного пользователя",
-    description="<h1>Тут мы получаем конкретного пользователя, нужно указать id. Требуются права администратора</h1>",
+    description="Тут мы получаем конкретного пользователя, нужно указать id. Требуются права администратора",
 )
 @cache(expire=10)
 async def get_user(
@@ -70,9 +70,9 @@ async def get_user(
     "/change_role/{user_id}",
     summary="Обновление роли и статуса пользователя",
     description="""
-    <h1>Обновляем роль и статус аккаунта пользователю.
-     Нужно обязательно передать ID, новую роль и статус аккаунта. 
-     Требуются права администратора</h1>
+    Обновляем роль и статус аккаунта пользователю.
+    Нужно обязательно передать ID, новую роль и статус аккаунта. 
+    Требуются права администратора
      """,
     status_code=status.HTTP_200_OK,
 )
@@ -115,7 +115,7 @@ async def edit_user_role(
 @router.delete(
     "/delete_user/{user_id}",
     summary="Удаление выбранного пользователя",
-    description="<h1>Удалем выбранного пользователя: нужно отправить id пользователя. Требуются права администратора</h1>",
+    description="Удалем выбранного пользователя: нужно отправить id пользователя. Требуются права администратора",
     status_code=status.HTTP_204_NO_CONTENT,
 )
 async def delete_user(
@@ -145,7 +145,7 @@ async def delete_user(
 @router.post(
     "/delete_account/{user_id}",
     summary="Мягкое удаление аккаунта",
-    description="<h1>Пользователь деактивируется (Банится), происходит logout</h1>",
+    description="Пользователь деактивируется (Банится), происходит logout",
     response_model=BanAnswerDTO,
     status_code=status.HTTP_200_OK,
 )

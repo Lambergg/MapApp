@@ -17,7 +17,7 @@ router = APIRouter(prefix="/events", tags=["События"])
 @router.get(
     "/all",
     summary="Получить список всех событиий",
-    description="<h1>Возвращает список всех событий</h1>",
+    description="Возвращает список всех событий",
 )
 @cache(expire=10)
 async def get_events(
@@ -41,7 +41,7 @@ async def get_events(
 @router.get(
     "/one/{event_id}",
     summary="Получить событие",
-    description="<h1>Возвращает событие по его ID</h1>",
+    description="Возвращает событие по его ID",
 )
 @cache(expire=10)
 async def get_one_event(
@@ -73,7 +73,7 @@ async def get_one_event(
 @router.get(
     "/me",
     summary="Получить все события пользователя",
-    description="<h1>Получаем все события пользователя</h1>",
+    description="Получаем все события пользователя",
 )
 @cache(expire=10)
 async def get_my_events(
@@ -99,7 +99,7 @@ async def get_my_events(
 @router.get(
     "/search",
     summary="Поиск по событиям",
-    description="<h1>Поиск событий по фильтрам.</h1>",
+    description="Поиск событий по фильтрам.",
 )
 @cache(expire=10)
 async def get_search_events(
@@ -127,7 +127,7 @@ async def get_search_events(
 @router.post(
     "/create",
     summary="Добавить событие",
-    description="<h1>Добавляет событие</h1>",
+    description="Добавляет событие",
     status_code=status.HTTP_201_CREATED,
 )
 async def create_events(
@@ -171,7 +171,7 @@ async def create_events(
 @router.put(
     "/edit/{event_id}",
     summary="Обновление события",
-    description="<h1>Обновляем событие. Нужно передать ID и новые данные.</h1>",
+    description="Обновляем событие. Нужно передать ID и новые данные.",
     status_code=status.HTTP_200_OK,
 )
 async def edit_event(
@@ -224,7 +224,7 @@ async def edit_event(
 @router.delete(
     "/delete/{event_id}",
     summary="Удаление выбранного события",
-    description="<h1>Удалем выбранное событие: нужно отправить id события.</h1>",
+    description="Удаляем выбранное событие: нужно отправить id события.",
     status_code=status.HTTP_204_NO_CONTENT,
 )
 async def delete_event(
